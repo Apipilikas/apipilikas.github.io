@@ -44,4 +44,4 @@ jobs:
       - name: Build & Deploy Site
         env:
           CI: false
-        run: npm run deploy
+        run: npm run deploy -- -r "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
