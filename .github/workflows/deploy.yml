@@ -41,7 +41,7 @@ jobs:
             git push
           fi
 
-      - name: Build Site
+      - name: Build & Deploy Site
         env:
           CI: false
-        run: npm run build
+        run: npm run deploy
