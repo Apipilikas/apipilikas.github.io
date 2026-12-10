@@ -16,13 +16,41 @@
     "liferoadFrom": "From",
     "liferoadSectionContent": [
         {
-        "title" : "Msc in Software Engineering",
-        "subtitle" : "University of Amsterdam",
-        "description" : "",
-        "timeline" : {
-            "to" : "2026",
-            "from" : "2025"
-        }
+            "title" : "Msc in Software Engineering",
+            "subtitle" : "University of Amsterdam",
+            "description" : "Grade : 7.78/10",
+            "timeline" : {
+                "to" : "2026",
+                "from" : "2025"
+            },
+            "details" : [
+                "Explored real-life cases to understand stakeholder needs.",
+                "Developed formal specifications to enhance testability on specific scenarios.",
+                "Integrated testing scenarios into modern workflows.",
+                "Applied core code principles regarding maintainability, usability and readability.",
+                "Created clone detection and software metrics algorithms to contribute to software maintenance.",
+                "Created our own DSL (domain specific language) to validate model behavior.",
+                "Utilized statecharts to navigate robots through a maze.",
+                "Familiarized with DevOps principles, including CI/CD, Git Actions, Agile and Scrum.",
+                "Developed a practical application and deploying it in AWS.",
+                "Conducted a comprehensive research for my thesis: Green policy-aware Vertical Federated Learning in distributed environment.",
+                "Synthesized state-of-the-art researches to keep myself updated with the latest advancements in the field."
+            ],
+            "type": 0,
+            "meta": {
+                "grade": "7.78/10",
+                "degreeType": "Master",
+                "url": "https://www.uva.nl/en",
+                "city": "Amsterdam",
+                "country": "The Netherlands",
+                "thesis": {
+                    "title": "Green policy-aware Vertical Federated Learning in distributed environment",
+                    "url": "https://scripties.uba.uva.nl/search?id=record_58381"
+                },
+                "detailsOptions": {
+                    "exclude": [1, 2, 3, 10]
+                }
+            }
         },
         {
             "title" : "Software developer",
@@ -31,6 +59,19 @@
             "timeline" : {
                 "to" : "2025",
                 "from" : "2022"
+            },
+            "details" : [
+                "Maintain and enhance Entersoft ERP Suite",
+                "Collaborate with cross-functional teams in order to understand business requirements",
+                "Debug and resolve business, logic and performance associated issues",
+                "Propose improvements for better user interface and user experience",
+                "Apply different design patterns and stay updated with emerging technologies",
+                "Design and provide optimized queries using Microsoft SQL Server"
+            ],
+            "type": 1,
+            "meta": {
+                "city": "Athens",
+                "country": "Greece"
             }
         },
         {
@@ -40,6 +81,27 @@
             "timeline" : {
                 "to" : "2023",
                 "from" : "2018"
+            },
+            "details" : [
+                "Major in : Software Engineering & Artificial Intelligence",
+                "Built a strong foundation in advanced programming by studying core programming and coding concepts",
+                "Designed full-stack applications utilizing diagrams (UML, flow, class, sequence diagrams etc)",
+                "Built full-stack appilications and distributed systems using Java, C++, python and modern web technologies (JavaScript, HTML and CSS)",
+                "Studied low-level system design, including CPU architecture, operating systems, RAM/memory/storage management concept",
+                "Gained in-depth knowledge about communication protocols, network security and wireless/mobile communications",
+                "Studied Artificial Intelligence foundational concepts and applied machine learning, data mining and statistical algorithms to analyze data and extract valuable insights",
+                "Studied relational database system design, focusing on sorting algorithms, indexing and query optimization"
+            ], 
+            "type": 0,
+            "meta": {
+                "grade": "8.15/10",
+                "degreeType": "Bachelor",
+                "url": "www.aueb.gr",
+                "city": "Athens",
+                "country": "Greece",
+                "detailsOptions": {
+                    "exclude": [1]
+                }
             }
         },
         {
@@ -49,6 +111,11 @@
             "timeline" : {
                 "to" : "2018",
                 "from" : "2015"
+            },
+            "type": 2,
+            "meta": {
+                "grade": "18.6/20",
+                "degreeType": "Pre"
             }
         }
     ],

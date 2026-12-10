@@ -37,6 +37,9 @@ export interface LiferoadProps {
     subtitle: string;
     description: string;
     timeline: LiferoadTimelineProps;
+    details: string[];
+    type?: number;
+    meta?: any;
 }
 
 export interface LiferoadTimelineProps {
