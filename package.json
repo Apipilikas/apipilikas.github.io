@@ -28,10 +28,12 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
+    "start:resumes": "npx concurrently -n REACT,RESUME -c cyan,yellow \"react-scripts start\" \"npm run watch:resumes\"",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "build:resumes": "tsx --require ./scripts/resume/ignore.cjs scripts/resume/generate.ts"
+    "build:resumes": "tsx --require ./scripts/resume/ignore.cjs scripts/resume/generate.ts",
+    "watch:resumes": "tsx watch --clear-screen=false --include src/components/Resume/Resume.tsx --include src/components/Resume/ResumeStyles.scss --require ./scripts/resume/ignore.cjs scripts/resume/generate.ts --preview"
   },
   "eslintConfig": {
     "extends": [

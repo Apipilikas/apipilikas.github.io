@@ -9,17 +9,18 @@ export interface BaseButtonProps {
     onClick?: React.MouseEventHandler<HTMLAnchorElement>
     style?: CSSProperties;
     download?: boolean;
+    disabled?: boolean;
 }
 
 interface BaseButtonPropsEx {
     children: ReactNode
 }
 
-export default function BaseButton({ className, link, download, onClick, style, children }: BaseButtonProps & BaseButtonPropsEx) {
+export default function BaseButton({ className, link, download, disabled, onClick, style, children }: BaseButtonProps & BaseButtonPropsEx) {
     const [isHovered, setIsHovered] = useState(false);
 
     const spanStyles = useSpring({
-        width: isHovered ? '100%' : '0%',
+        width: !disabled && isHovered ? '100%' : '0%',
         config: { tension: 550 }
     });
 

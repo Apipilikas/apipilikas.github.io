@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
-import { Language } from "../../contexts";
-import { experiences, LiferoadProps, skills } from "../../pages/config";
-import { resolveTranslation, TranslationKey } from "../../../scripts/resume/resolver";
+import { Language } from "../../src/contexts";
+import { experiences, LiferoadProps, skills } from "../../src/pages/config";
+import { resolveTranslation, TranslationKey } from "./resolver";
 import * as sass from "sass";
 import path from "node:path";
 import fs from "node:fs";
@@ -11,7 +11,7 @@ const tk = (id: string) => new TranslationKey(id);
 
 
 const { css: styles } = sass.compile(
-  path.resolve("src/components/Resume/ResumeStyles.scss"),
+  path.resolve("scripts/resume/ResumeStyles.scss"),
   { style: "compressed" }
 );
 
@@ -74,7 +74,7 @@ function HeaderSection({resolve}: SectionProps) {
         <div className="meta">
           <LabelContainer label="Email:" caption="apipilikas@gmail.com" />
           <LabelContainer label={`${resolve("cv.phoneLabel")}:`} caption="+30 6978069602" />
-          <LinkContainer label={`${resolve("cv.websiteLabel")}`} link="https://apipilikas.github.io/" caption="apipilikas.github.io"/>
+          <LinkContainer label={`${resolve("cv.websiteLabel")}:`} link="https://apipilikas.github.io/" caption="apipilikas.github.io"/>
           <LinkContainer label="LinkedIn:" link="https://www.linkedin.com/in/aggelos-pipilikas/" caption="aggelos-pipilikas"/>
           <LinkContainer label="GitHub:" link="https://github.com/Apipilikas" caption="Apipilikas" />
           <LabelContainer label={`${resolve("cv.locationLabel")}:`} caption={resolve("cv.location")} />
@@ -152,7 +152,7 @@ function EducationSection({resolve}: SectionProps) {
         >
           <LabelContainer label={`${resolve("cv.cityLabel")}:`} caption={education.meta.city} />
           <LabelContainer label={`${resolve("cv.countryLabel")}:`} caption={education.meta.country} />
-          <LabelContainer label={`${resolve("cv.gradeLabel")}`} caption={education.meta.grade} />
+          <LabelContainer label={`${resolve("cv.gradeLabel")}:`} caption={education.meta.grade} />
       </ExperienceContainer>
     );
   })
