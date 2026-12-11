@@ -16,7 +16,7 @@ function App() {
   const {clearTasks} = useLoading(); 
 
   useEffect(() => {
-    if (location) {
+    if (location && isReady) {
       document.title = `${getTranslation("fullName")} | ${getPageCaption(location.pathname)}`;
     }
   }, [location, isReady, language]);
