@@ -4,7 +4,9 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { chromium, Browser } from 'playwright';
 import { Language } from '../../src/contexts';
-import { Resume } from '../../src/components/Resume/Resume';
+import { Resume } from './Resume';
+
+const isPreviewMode = process.argv.includes("--preview");
 
 async function generateResumes() {
     console.log("> Generating Resumes ...")
@@ -27,18 +29,27 @@ async function generateResume(browser: Browser, language: Language, finalPath: s
       '<!DOCTYPE html>' +
       renderToStaticMarkup(React.createElement(Resume, { language: language }));
 
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle' });
-    await page.evaluateHandle('document.fonts.ready');
+    if (isPreviewMode) {
+        console.log(`> Generating preview file (${language.id}) ...`)
+        const previewPath = path.resolve("public/resumes");
+        fs.mkdirSync(previewPath, { recursive: true });
+        fs.writeFileSync(path.join(previewPath, `preview_${language.id}.html`), html);
 
-    await page.pdf({
-        path: finalPath,
-        format: 'A4',
-        printBackground: true,
-    });
-
-    console.log(`> Exported resume to ${finalPath}`);
-    return page.close();
+        return Promise.resolve();
+    } else {
+        const page = await browser.newPage();
+        await page.setContent(html, { waitUntil: 'networkidle' });
+        await page.evaluateHandle('document.fonts.ready');
+    
+        await page.pdf({
+            path: finalPath,
+            format: 'A4',
+            printBackground: true,
+        });
+    
+        console.log(`> Exported resume to ${finalPath}`);
+        return page.close();
+    }
 }
 
 generateResumes();

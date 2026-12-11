@@ -29,3 +29,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Resume generator
+public/resumes/preview*.html

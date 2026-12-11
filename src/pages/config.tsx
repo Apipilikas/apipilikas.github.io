@@ -5,6 +5,7 @@ import Projects from './Projects';
 import Resume from './Resume';
 import Contact from './Contact';
 import { jsonProperty } from '../decorators';
+import ResumePreview from './ResumePreview';
 
 export interface PageRouteProps {
   to: string;
@@ -111,7 +112,12 @@ const pages : PageRouteProps[] = [
     {to: "/aboutme", id: "aboutme", captionKey : "aboutmePage", element : <Aboutme/>},
     {to: "/projects", id:"projects", captionKey: "projectsPage", element: <Projects/>},
     {to: "/resume", id:"resume", captionKey: "resumePage", element: <Resume/>},
-    {to: "/contact", id:"contact", captionKey: "contactPage", element: <Contact/>}
+    {to: "/contact", id:"contact", captionKey: "contactPage", element: <Contact/>},
+    ...(process.env.NODE_ENV === "development"
+    ? [
+        { to: "/resume-preview", id: "resume-preview", captionKey: "resumePreviewPage", element: <ResumePreview/> }
+    ]
+    : []),
 ]
 
 const skills : SkillProps[] = [
