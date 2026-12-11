@@ -28,7 +28,7 @@ function CodeWindow() {
 
         setTimeout(() => {
             setIsFinished(true);
-        }, 8500);
+        }, 8750);
     }, [])
 
     const lines = (
@@ -53,9 +53,11 @@ function CodeWindow() {
                 loadedText="MSc Software Engineering at UvA"
                 timeout={4250}
             />
-            <CodeLine>
-                Status: Fulfilling mandatory military commitment
-            </CodeLine>
+            <ProgressCodeLine
+                loadingText="Status: "
+                loadedText="Status: Fulfilling mandatory military commitment"
+                timeout={4600}
+            />
             {isFinished ? (
                 <CodeLine>
                     <ReservedName caption="ag-macbook-pro:~$"/>

@@ -4,10 +4,12 @@ import TextButton from "../../components/TextButton";
 import TypewriterText from "../../components/TypewriterText";
 import { SocialNetworkProps, socialNetworks } from "../config";
 import { useTranslation } from "../../contexts";
+import { useNavigate } from "react-router-dom";
 
 export default function AboutmeSection() {
 
     const {getTranslation} = useTranslation();
+    const navigate = useNavigate();
 
     const renderedSocialNetworks = socialNetworks.map(socialNetwork => <SocialNetworkContainer {...socialNetwork}/>)
     const aboutmeText = getTranslation<string[]>("aboutmeText") || [];
@@ -24,8 +26,8 @@ export default function AboutmeSection() {
                         <p>{textAreaContent[0]} <span className="name-text">{textAreaContent[1]}</span> {textAreaContent[2]}</p>
                     </div>
                     <div className="buttons-area">
-                        <TextButton caption={getTranslation("moreAboutmeButton")} />
-                        <TextButton caption={getTranslation("projectsButton")} />
+                        <TextButton caption={getTranslation("moreAboutmeButton")} onClick={() => navigate("/aboutme")}/>
+                        <TextButton caption={getTranslation("projectsButton")} onClick={() => navigate("/projects")}/>
                     </div>
                     <div className="social-networks-area">
                         {renderedSocialNetworks}
