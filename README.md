@@ -1,10 +1,24 @@
-# Getting Started with Create React App
+# Personal Website & Portofolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+My personal website built with React and TypeScript, featuring a custom CI/CD pipeline that automatically generates my resumes directly from the site's translation data.
 
-## Available Scripts
+## Key Features
 
-In the project directory, you can run:
+- **Single Source of Truth:** Both the portfolio website and the resumes retrieve data from the same translation files, eliminating duplicate content maintenance.
+- **Custom Translation Resolver:** Decoupled from React hooks (`useTranslation`), a standalone resolver loads translations files and resolves keys (`[pageId].[key].[nextKey]`) in Node.js. This feature is utilized mostly in generating the resumes.
+- **Automated Resune Generation:** Compiles a dedicated React resume template with the SCSS styles to static HTML and renders A4 PDFs via **Playwright** (Chromium).
+- **Live Dev Preview:** Isolated preview mode (`npm run watch:resumes`) watches resume template changes and live reloads an embedded `<iframe>`.
+- **CI/CD Deployment:** GitHub Actions automatically regenerates the PDF resumes on push to `main` branch, commits the generated resumes back to the repository, and build and deployes the site to `gh-pages`.
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, SCSS
+- **Resume generator:** Playwright, `tsx`, Sass, Node.js
+- **CI/CD:** GitHub Actions, GitHub Pages (`gh-pages`)
+
+## Commands
+
+The supported and available scripts are the following:
 
 ### `npm start`
 
@@ -14,10 +28,17 @@ Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
 
-### `npm test`
+### `npm run start:resumes`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Runs `npm start` alongside `npm run watch:resumes` for live resume previewing.
+
+### `npm run watch:resumes`
+
+Watches resume template files and regenerates preview HTML.
+
+### `npm run build:resumes`
+
+Compiles `Resume.tsx` and exports PDF resumes to `public/resumes/`
 
 ### `npm run build`
 
@@ -29,18 +50,6 @@ Your app is ready to be deployed!
 
 See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+### `npm run deploy`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Publishes the compiled `build` directory to the `gh-pages` branch alongside with `npm run predeploy` that runs `npm run build`.
