@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './AppStyles.scss';
 import Header from './components/Header';
 import { pages } from './pages/config';
@@ -8,16 +8,17 @@ import { useEffect, useState } from 'react';
 import Loader from './components/Loader';
 import { useLoading } from './contexts';
 import { useTranslation } from './contexts';
+import { usePageLocation } from './hooks';
 
 function App() {
 
-  const location = useLocation();
+  const {location, page} = usePageLocation();
   const {getTranslation, isReady, language} = useTranslation();
   const {clearTasks} = useLoading(); 
 
   useEffect(() => {
     if (location && isReady) {
-      document.title = `${getTranslation("fullName")} | ${getPageCaption(location.pathname)}`;
+      document.title = `${getTranslation("fullName")} | ${getPageCaption()}`;
     }
   }, [location, isReady, language]);
 
@@ -27,9 +28,9 @@ function App() {
     }
   }, [location.pathname]);
 
-  const getPageCaption = (pathname : string) => {
+  const getPageCaption = () => {
     let caption = "";
-    const captionKey = pages.find(page => page.to == pathname)?.captionKey;
+    const captionKey = page?.translationKey;
 
     if (captionKey != null) {
       caption = getTranslation(captionKey);

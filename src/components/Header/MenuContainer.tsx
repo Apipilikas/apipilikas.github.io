@@ -2,7 +2,7 @@ import { useSpring, animated } from "@react-spring/web";
 import { ReactNode, useState } from "react";
 import { useWindowSize } from "../../hooks";
 import NavigationBar from "../NavigationBar";
-import { PageRouteProps } from "../../pages/config"
+import { PageProps } from "../../pages/config"
 import './MenuContainerStyles.scss'
 import LanguageSelector from "./LanguageSelector";
 
@@ -11,7 +11,7 @@ export default function MenuContainer({children} : {children : ReactNode}) {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const {isMobile} = useWindowSize();
 
-    const handleOnNavigationBarClick = (_ : PageRouteProps) => {
+    const handleOnNavigationBarClick = (_ : PageProps) => {
         setIsOpen(false);
     }
 
@@ -45,7 +45,7 @@ function MenuButton({onClick} : {onClick : () => void}) {
 
 interface OverlayNavigationBarProps {
     isOpen: boolean,
-    onClick? : (page : PageRouteProps) => void
+    onClick? : (page : PageProps) => void
 }
 
 function OverlayNavigationBar({isOpen, onClick} : OverlayNavigationBarProps) {

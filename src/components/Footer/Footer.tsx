@@ -13,7 +13,7 @@ export default function Footer() {
     const {getTranslation} = useTranslation();
 
     const renderedSocialNetworks = socialNetworks.map(socialNetwork => <SocialNetworkContainer {...socialNetwork}/>);
-    const renderedPages = pages.map(page => <Link to={page.to}><AnimatedTranslatedText translationKey={page.captionKey}/></Link>);
+    const renderedPages = pages.map(page => <Link to={page.to}><AnimatedTranslatedText translationKey={page.translationKey}/></Link>);
 
     return (
         <footer>

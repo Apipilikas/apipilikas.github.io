@@ -1,5 +1,5 @@
 import { Language } from "../contexts";
-import { PageRouteProps } from "../pages/config";
+import { PageProps } from "../pages/config";
 
 export class FileUtils {
     static async readFile(filePath: string) {
@@ -15,7 +15,7 @@ export class FileUtils {
         }
     }
 
-    static async readTranslations(page: PageRouteProps, language: Language) {
+    static async readTranslations(page: PageProps, language: Language) {
         return await this.readTranslationsFromPage(page.id, language);
     }
 
@@ -23,7 +23,7 @@ export class FileUtils {
         return await this.readTranslationsFromPage("common", language);
     }
 
-    private static async readTranslationsFromPage(pageId: PageRouteProps | string, language: Language) {
+    private static async readTranslationsFromPage(pageId: PageProps | string, language: Language) {
         const filePath = `${Directory.Translations}${pageId}/${language.id}.json`;
         return await this.readFile(filePath);
     }

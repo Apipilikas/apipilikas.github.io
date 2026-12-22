@@ -17,6 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check for resume or translation changes
+        uses: dorny/paths-filter@v3
+        id: changes
+        with:
+          filters: |
+            resumes:
+              - 'scripts/resume/**'
+              - 'public/translations/**'
+      
+      - name: Detected changes information
+        run: |
+          echo "Changes found: ${{ steps.changes.outputs.resumes }}"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -26,12 +39,15 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Chromium
+        if: steps.changes.outputs.resumes == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Generate Resumes
+        if: steps.changes.outputs.resumes == 'true'
         run: npm run build:resumes
 
       - name: Commit generated resumes to repository
+        if: steps.changes.outputs.resumes == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
