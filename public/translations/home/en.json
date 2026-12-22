@@ -61,12 +61,12 @@
                 "from" : "2022"
             },
             "details" : [
-                "Maintain and enhance Entersoft ERP Suite",
-                "Collaborate with cross-functional teams in order to understand business requirements",
-                "Debug and resolve business, logic and performance associated issues",
-                "Propose improvements for better user interface and user experience",
-                "Apply different design patterns and stay updated with emerging technologies",
-                "Design and provide optimized queries using Microsoft SQL Server"
+                "Maintained and enhanced Entersoft ERP Suite.",
+                "Collaborated with cross-functional teams in order to understand business requirements.",
+                "Debugged and resolved business, logic and performance associated issues.",
+                "Proposed improvements for better user interface and user experience.",
+                "Implemented and applied different design patterns and staying updated with emerging technologies.",
+                "Designed and provided optimized queries using Microsoft SQL Server."
             ],
             "type": 1,
             "meta": {
