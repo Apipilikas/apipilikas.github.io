@@ -7,10 +7,10 @@ import Contact from './Contact';
 import { jsonProperty } from '../decorators';
 import ResumePreview from './ResumePreview';
 
-export interface PageRouteProps {
+export interface PageProps {
   to: string;
   id: string;
-  captionKey: string;
+  translationKey: string;
   element: ReactNode;
 }
 
@@ -107,15 +107,15 @@ const socialNetworks : SocialNetworkProps[] = [
     {link : "mailto:apipilikas@gmail.com", imageName : "email", caption : "apipilikas@gmail.com", name: "Gmail"}
 ]
 
-const pages : PageRouteProps[] = [
-    {to: "/", id: "home", captionKey: "homePage", element: <Home/>},
-    {to: "/aboutme", id: "aboutme", captionKey : "aboutmePage", element : <Aboutme/>},
-    {to: "/projects", id:"projects", captionKey: "projectsPage", element: <Projects/>},
-    {to: "/resume", id:"resume", captionKey: "resumePage", element: <Resume/>},
-    {to: "/contact", id:"contact", captionKey: "contactPage", element: <Contact/>},
+const pages : PageProps[] = [
+    {to: "/", id: "home", translationKey: "homePage", element: <Home/>},
+    {to: "/aboutme", id: "aboutme", translationKey : "aboutmePage", element : <Aboutme/>},
+    {to: "/projects", id:"projects", translationKey: "projectsPage", element: <Projects/>},
+    {to: "/resume", id:"resume", translationKey: "resumePage", element: <Resume/>},
+    {to: "/contact", id:"contact", translationKey: "contactPage", element: <Contact/>},
     ...(process.env.NODE_ENV === "development"
     ? [
-        { to: "/resume-preview", id: "resume-preview", captionKey: "resumePreviewPage", element: <ResumePreview/> }
+        { to: "/resume-preview", id: "resume-preview", translationKey: "resumePreviewPage", element: <ResumePreview/> }
     ]
     : []),
 ]

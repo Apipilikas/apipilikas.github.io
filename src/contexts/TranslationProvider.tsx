@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react"
-import { useLocation } from "react-router-dom";
+import { usePageLocation } from "../hooks";
 import { pages } from "../pages/config";
 import { FileUtils } from "../utils/fileUtils";
 
@@ -56,7 +56,7 @@ export const useTranslation = () => {
 }
 
 export const TranslationProvider = ({children} : {children: ReactNode}) => {
-    const location = useLocation();
+    const {location} = usePageLocation();
     const [language, setLanguage] = useState<Language>(Language.getEnglishLanguage());
     const [translations, setTranslations] = useState<Record<string, any>>({});
     const [isReady, setIsReady] = useState<boolean>(false);
